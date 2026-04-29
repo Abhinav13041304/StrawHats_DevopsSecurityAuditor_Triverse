@@ -6,7 +6,6 @@ Clones GitHub repos, walks files, and provides cleanup utilities.
 import os
 import shutil
 import tempfile
-import git
 
 
 SKIP_DIRS = {'.git', 'node_modules', '__pycache__', '.venv', 'venv', 'dist', 'build', '.next', '.cache', 'coverage', '.tox', 'egg-info'}
@@ -15,14 +14,31 @@ MAX_FILE_SIZE = 1_000_000  # 1MB
 
 
 def clone_repo(repo_url: str) -> str:
-    """Clone a public GitHub repo (shallow) and return the temp directory path."""
+    """Clone a public GitHub repo (shallow, no hooks) and return the temp directory path."""
+    import subprocess
     temp_dir = tempfile.mkdtemp(prefix="secureship_")
     try:
-        git.Repo.clone_from(repo_url, temp_dir, depth=1)
+        # Use subprocess to disable git hooks and prevent auth prompts
+        env = {
+            **os.environ,
+            "GIT_TERMINAL_PROMPT": "0",  # Prevent interactive auth prompts
+            "GIT_CONFIG_COUNT": "1",
+            "GIT_CONFIG_KEY_0": "core.hooksPath",
+            "GIT_CONFIG_VALUE_0": "/dev/null",  # Disable all git hooks
+        }
+        result = subprocess.run(
+            ["git", "clone", "--depth=1", "--no-tags", repo_url, temp_dir],
+            capture_output=True, text=True, timeout=120, env=env
+        )
+        if result.returncode != 0:
+            raise RuntimeError("Clone failed")
         return temp_dir
+    except subprocess.TimeoutExpired:
+        shutil.rmtree(temp_dir, ignore_errors=True)
+        raise RuntimeError("Repository clone timed out. The repository may be too large or unavailable.")
     except Exception as e:
         shutil.rmtree(temp_dir, ignore_errors=True)
-        raise RuntimeError(f"Failed to clone repository: {str(e)}")
+        raise RuntimeError("Failed to clone repository. Make sure the URL is correct and the repository is public.")
 
 
 def cleanup_repo(repo_path: str):

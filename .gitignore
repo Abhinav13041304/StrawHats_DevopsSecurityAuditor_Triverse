@@ -4,5 +4,10 @@ venv/
 __pycache__/
 *.pyc
 .env
+.env.*
+.env.local
+.env.production
+*.env
 secureship_*/
 .DS_Store
+dist/

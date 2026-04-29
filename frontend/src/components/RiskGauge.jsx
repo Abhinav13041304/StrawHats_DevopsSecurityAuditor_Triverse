@@ -25,17 +25,21 @@ export default function RiskGauge({ score, level }) {
   return (
     <div className="risk-gauge-card">
       <svg className="risk-gauge-svg" viewBox="0 0 160 160">
-        <circle className="risk-gauge-bg" cx="80" cy="80" r={radius} />
+        <circle className="risk-gauge-bg" cx="80" cy="80" r={radius} fill="none" stroke="rgba(0,0,0,0.1)" strokeWidth="8" />
         <circle
           className="risk-gauge-fill"
           cx="80"
           cy="80"
           r={radius}
+          fill="none"
+          strokeWidth="8"
+          strokeLinecap="square"
           style={{
             stroke: color,
             strokeDasharray: circumference,
             strokeDashoffset: dashoffset,
             filter: `drop-shadow(0 0 6px ${color}40)`,
+            transition: 'stroke-dashoffset 2s cubic-bezier(0.16, 1, 0.3, 1)'
           }}
         />
       </svg>

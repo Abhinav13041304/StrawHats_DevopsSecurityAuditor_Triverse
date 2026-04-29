@@ -14,11 +14,11 @@ const CATEGORY_COLORS = {
   dependencies: '#8b5cf6',
 }
 
-function CategoryBar({ cat, data, color }) {
+function CategoryBar({ cat, data, color, index }) {
   const count = useCountUp(data.count, 1200)
 
   return (
-    <div className="category-bar-row">
+    <div className="category-bar-row" style={{ '--child-i': index }}>
       <div className="category-bar-label">{CATEGORY_LABELS[cat] || cat}</div>
       <div className="category-bar-track">
         <div
@@ -38,8 +38,8 @@ export default function CategoryBreakdown({ categoryScores }) {
   return (
     <div className="category-section">
       <div className="category-title">Category Breakdown</div>
-      {Object.entries(categoryScores).map(([cat, data]) => (
-        <CategoryBar key={cat} cat={cat} data={data} color={CATEGORY_COLORS[cat] || '#3b82f6'} />
+      {Object.entries(categoryScores).map(([cat, data], i) => (
+        <CategoryBar key={cat} cat={cat} data={data} color={CATEGORY_COLORS[cat] || '#3b82f6'} index={i} />
       ))}
     </div>
   )

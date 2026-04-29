@@ -42,7 +42,7 @@ def calculate_score(findings: list) -> dict:
 
     # Category breakdown
     category_scores = {}
-    for cat in ["secrets", "code_vulnerabilities", "cicd", "dependencies"]:
+    for cat in ["secrets", "code_vulnerabilities", "cicd", "dependencies", "git_history"]:
         cat_findings = [f for f in findings if f.get("category") == cat]
         cat_raw = sum(SEVERITY_WEIGHTS.get(f.get("severity", "LOW"), 0) for f in cat_findings)
         category_scores[cat] = {

@@ -47,21 +47,21 @@ export default function FindingsPanel({ findings }) {
           style={{
             padding: '5px 12px',
             borderRadius: '20px',
-            border: '1px solid rgba(255,255,255,0.06)',
+            border: '1px solid rgba(0,0,0,0.15)',
             background: 'transparent',
-            color: '#a1a1aa',
-            fontFamily: 'var(--font-ui)',
+            color: 'var(--fg)',
+            fontFamily: 'var(--mono)',
             fontSize: '0.75rem',
             fontWeight: 600,
             cursor: 'pointer',
             outline: 'none',
           }}
         >
-          <option value="ALL" style={{ background: '#18181b' }}>All Categories</option>
-          <option value="secrets" style={{ background: '#18181b' }}>Secrets</option>
-          <option value="code_vulnerabilities" style={{ background: '#18181b' }}>Code Vulnerabilities</option>
-          <option value="cicd" style={{ background: '#18181b' }}>CI/CD</option>
-          <option value="dependencies" style={{ background: '#18181b' }}>Dependencies</option>
+          <option value="ALL">All Categories</option>
+          <option value="secrets">Secrets</option>
+          <option value="code_vulnerabilities">Code Vulnerabilities</option>
+          <option value="cicd">CI/CD</option>
+          <option value="dependencies">Dependencies</option>
         </select>
       </div>
 
